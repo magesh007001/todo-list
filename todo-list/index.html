@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="A JavaScript To-Do List application with CRUD operations, filtering and local storage.">
+
+    <title>To-Do List</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="todo-container">
+
+        <header class="todo-header">
+            <h1>My To-Do List</h1>
+            <p>Manage your daily tasks</p>
+        </header>
+
+        <section class="todo-input-section" aria-label="Add task">
+
+            <form id="todoForm">
+
+                <label for="todoInput">New Task</label>
+
+                <div class="input-group">
+
+                    <input
+                        type="text"
+                        id="todoInput"
+                        name="todo"
+                        placeholder="Enter a task..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit">
+                        Add Task
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="todo-controls" aria-label="Task filters">
+
+            <div class="filters">
+
+                <button
+                    type="button"
+                    class="filter-btn active"
+                    data-filter="all">
+                    All
+                </button>
+
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="active">
+                    Active
+                </button>
+
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="completed">
+                    Completed
+                </button>
+
+            </div>
+
+            <button
+                type="button"
+                id="clearCompleted">
+                Clear Completed
+            </button>
+
+        </section>
+
+        <section class="task-section">
+
+            <ul
+                id="todoList"
+                class="todo-list"
+                aria-live="polite">
+            </ul>
+
+            <p
+                id="emptyMessage"
+                class="empty-message">
+                No tasks yet. Add your first task.
+            </p>
+
+        </section>
+
+        <footer class="todo-footer">
+
+            <span id="taskCount">
+                0 tasks
+            </span>
+
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

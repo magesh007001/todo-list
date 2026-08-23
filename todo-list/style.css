@@ -1,0 +1,311 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --background: #f3f4f6;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --danger: #dc2626;
+    --success: #16a34a;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 50px 20px;
+}
+
+.todo-container {
+    width: 100%;
+    max-width: 700px;
+    background: var(--card);
+
+    border-radius: 16px;
+    padding: 30px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.todo-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.todo-header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.todo-header p {
+    color: var(--muted);
+}
+
+/* Input */
+
+.todo-input-section {
+    margin-bottom: 25px;
+}
+
+.todo-input-section label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+}
+
+#todoInput {
+    flex: 1;
+
+    padding: 13px 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-size: 16px;
+    outline: none;
+}
+
+#todoInput:focus {
+    border-color: var(--primary);
+}
+
+.input-group button {
+    border: none;
+    background: var(--primary);
+    color: white;
+
+    padding: 0 20px;
+
+    border-radius: 8px;
+    cursor: pointer;
+
+    font-weight: 600;
+}
+
+.input-group button:hover {
+    background: var(--primary-dark);
+}
+
+/* Controls */
+
+.todo-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+}
+
+.filter-btn,
+#clearCompleted {
+    border: 1px solid var(--border);
+    background: white;
+
+    padding: 8px 13px;
+
+    border-radius: 7px;
+    cursor: pointer;
+
+    font-size: 14px;
+}
+
+.filter-btn:hover,
+#clearCompleted:hover {
+    border-color: var(--primary);
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+#clearCompleted {
+    color: var(--danger);
+}
+
+/* Task list */
+
+.todo-list {
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: #fafafa;
+}
+
+.todo-item.completed .task-text {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.task-checkbox {
+    width: 18px;
+    height: 18px;
+
+    cursor: pointer;
+}
+
+.task-text {
+    flex: 1;
+    word-break: break-word;
+}
+
+.edit-input {
+    flex: 1;
+
+    padding: 8px;
+
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+
+    font-size: 15px;
+}
+
+.task-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.task-actions button {
+    border: none;
+    padding: 7px 10px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.edit-btn {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: var(--danger);
+}
+
+.save-btn {
+    background: #dcfce7;
+    color: var(--success);
+}
+
+.cancel-btn {
+    background: #f3f4f6;
+    color: var(--text);
+}
+
+/* Empty message */
+
+.empty-message {
+    text-align: center;
+
+    color: var(--muted);
+
+    padding: 30px 10px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Footer */
+
+.todo-footer {
+    margin-top: 20px;
+
+    padding-top: 15px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+
+    font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px 10px;
+    }
+
+    .todo-container {
+        padding: 20px;
+    }
+
+    .todo-header h1 {
+        font-size: 26px;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    .input-group button {
+        padding: 12px;
+    }
+
+    .todo-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filters {
+        justify-content: center;
+    }
+
+    #clearCompleted {
+        width: 100%;
+    }
+
+    .todo-item {
+        align-items: flex-start;
+    }
+
+    .task-actions {
+        flex-direction: column;
+    }
+}
